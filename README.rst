@@ -78,10 +78,15 @@ install pretalx up front yourself:
     Install the latest pretalx from git (runs before tests if no pretalx is installed).
 
 
+Security
+--------
+
+Please report security issues to security@pretalx.com.
+
 License
 -------
 
-Copyright 2023 Peter Körner
+Copyright 2023 Peter Körner, 2026 Tobias Kunze
 
 Released under the terms of the Apache License 2.0
 
