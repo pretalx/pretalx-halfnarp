@@ -6,7 +6,11 @@ class Preference(models.Model):
     hash = models.CharField(max_length=64, db_index=True)
     created = models.DateTimeField(null=True, auto_now_add=True)
     modified = models.DateTimeField(null=True, auto_now=True)
-    event = models.ForeignKey(to="event.Event", on_delete=models.CASCADE)
+    event = models.ForeignKey(
+        to="event.Event",
+        on_delete=models.CASCADE,
+        related_name="pretalx_halfnarp_preferences",
+    )
     preferred_submissions = models.TextField()
 
     objects = ScopedManager(event="event")
