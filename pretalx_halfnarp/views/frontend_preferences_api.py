@@ -7,7 +7,7 @@ from rest_framework.views import APIView
 from pretalx.cfp.views.event import EventPageMixin
 
 from pretalx_halfnarp.models import Preference
-from pretalx_halfnarp.views import HASH_COOKIE
+from pretalx_halfnarp.views import HASH_COOKIE, voting_is_enabled
 
 
 class FrontendMyPreferencesApi(EventPageMixin, APIView):
@@ -31,6 +31,9 @@ class FrontendMyPreferencesApi(EventPageMixin, APIView):
         )
 
     def post(self, request, event, *args, **kwargs):
+        if not voting_is_enabled(request.event):
+            return Response(status=403)
+
         try:
             validate_preferences_data(request.data)
         except jsonschema.ValidationError as e:

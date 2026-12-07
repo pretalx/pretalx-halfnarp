@@ -1,9 +1,7 @@
-import contextlib
 import random
 import secrets
-from datetime import datetime, timedelta
+from datetime import timedelta
 
-from django.utils import timezone
 from django.views.generic import TemplateView
 from django_context_decorator import context
 
@@ -11,7 +9,7 @@ from pretalx.cfp.views.event import EventPageMixin
 from pretalx.submission.models import SubmissionStates
 
 from pretalx_halfnarp.models import Preference
-from pretalx_halfnarp.views import HASH_COOKIE
+from pretalx_halfnarp.views import HASH_COOKIE, voting_is_enabled
 
 
 class FrontendView(EventPageMixin, TemplateView):
@@ -56,16 +54,4 @@ class FrontendView(EventPageMixin, TemplateView):
 
     @context
     def voting_is_enabled(self):
-        until = None
-        with contextlib.suppress(AttributeError):
-            until = self.request.event.settings.halfnarp_allow_voting_until
-        if until is None:
-            return not self.request.event.current_schedule
-
-        # `until` is a date; voting is allowed through the end of the selected
-        # day, interpreted in the event's own timezone.
-        deadline = timezone.make_aware(
-            datetime.combine(until + timedelta(days=1), datetime.min.time()),
-            self.request.event.tz,
-        )
-        return timezone.now() < deadline
+        return voting_is_enabled(self.request.event)

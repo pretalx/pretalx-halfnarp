@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import types
 
 import pytest
 from django.test import RequestFactory
@@ -9,6 +10,7 @@ from django_scopes import scopes_disabled
 from pretalx.schedule.domain.release import freeze_schedule
 
 from pretalx_halfnarp.models import Preference
+from pretalx_halfnarp.signals import halfnarp_activitylog_display
 from pretalx_halfnarp.views import HASH_COOKIE
 from pretalx_halfnarp.views.frontend import FrontendView
 from pretalx_halfnarp.views.organiser import OrganiserView
@@ -184,6 +186,32 @@ def test_api_post_creates_preference(client, event, submission):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("closed_by", ("deadline", "schedule"))
+def test_api_post_rejected_after_voting_closed(
+    client, event, preference, submission, closed_by
+):
+    if closed_by == "deadline":
+        event.settings.set("halfnarp_allow_voting_until", "2000-01-01")
+    else:
+        with scopes_disabled():
+            freeze_schedule(event.wip_schedule, "v1")
+    client.cookies[HASH_COOKIE] = preference.hash
+    old_ids = list(preference.preferred_submission_ids)
+    response = client.post(
+        reverse(
+            "plugins:pretalx_halfnarp:frontend_my_preferences_api",
+            kwargs={"event": event.slug},
+        ),
+        data=json.dumps({"preferred_submissions": [submission.id, 12345]}),
+        content_type="application/json",
+    )
+    assert response.status_code == 403
+    with scopes_disabled():
+        preference.refresh_from_db()
+        assert list(preference.preferred_submission_ids) == old_ids
+
+
+@pytest.mark.django_db
 def test_api_post_updates_preference(client, event, preference, submission):
     client.cookies[HASH_COOKIE] = preference.hash
     response = client.post(
@@ -274,8 +302,40 @@ def test_settings_view_post(orga_client, event):
 
 
 @pytest.mark.django_db
+def test_settings_view_post_is_logged(orga_client, orga_user, event):
+    url = reverse("plugins:pretalx_halfnarp:settings", kwargs={"event": event.slug})
+    orga_client.post(url, {"halfnarp_allow_voting_until": "2099-12-31"})
+    orga_client.post(url, {"halfnarp_allow_voting_until": "2099-12-31"})
+    with scopes_disabled():
+        logs = list(
+            event.logged_actions().filter(
+                action_type="pretalx_halfnarp.settings.update"
+            )
+        )
+    assert len(logs) == 1
+    assert logs[0].person == orga_user
+    assert logs[0].is_orga_action
+    assert logs[0].data["changes"] == {
+        "halfnarp_allow_voting_until": {"old": None, "new": "2099-12-31"}
+    }
+    assert str(logs[0].display) == "The Halfnarp settings have been modified."
+    other = types.SimpleNamespace(action_type="pretalx.event.update")
+    assert halfnarp_activitylog_display(event, other) is None
+
+
+@pytest.mark.django_db
 def test_settings_view_forbidden_for_reviewer(review_client, event):
     response = review_client.get(
         reverse("plugins:pretalx_halfnarp:settings", kwargs={"event": event.slug})
     )
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("url_name", ("organiser", "settings"))
+def test_orga_views_redirect_anonymous_to_login(client, event, url_name):
+    response = client.get(
+        reverse(f"plugins:pretalx_halfnarp:{url_name}", kwargs={"event": event.slug})
+    )
+    assert response.status_code == 302
+    assert "/login/" in response.url
