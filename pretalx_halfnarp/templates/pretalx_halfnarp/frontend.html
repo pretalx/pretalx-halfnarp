@@ -49,7 +49,7 @@
                     <div class="footer">
                         <div class="track">
                             {% if submission.track %}
-                                Track: <span class="track">{{ submission.track }}</span>
+                                {% translate "Track:" %} <span class="track">{{ submission.track }}</span>
                             {% else %}
                                 &nbsp;
                             {% endif %}

@@ -2,6 +2,7 @@ from django.dispatch import receiver
 from django.urls import resolve, reverse
 from django.utils.translation import gettext_lazy as _
 
+from pretalx.common.signals import activitylog_display
 from pretalx.orga.signals import nav_event, nav_event_settings
 
 
@@ -43,3 +44,9 @@ def navbar_info(sender, request, **kwargs):
             and url.url_name == "settings",
         }
     ]
+
+
+@receiver(activitylog_display, dispatch_uid="pretalx_halfnarp_activitylog_display")
+def halfnarp_activitylog_display(sender, activitylog, **kwargs):
+    if activitylog.action_type == "pretalx_halfnarp.settings.update":
+        return _("The Halfnarp settings have been modified.")

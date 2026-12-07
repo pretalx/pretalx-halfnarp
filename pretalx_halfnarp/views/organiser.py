@@ -34,6 +34,14 @@ class HalfnarpSettingsView(EventPermissionRequired, FormView):
 
     def form_valid(self, form):
         form.save()
+        if form.has_changed():
+            self.request.event.log_action(
+                "pretalx_halfnarp.settings.update",
+                person=self.request.user,
+                orga=True,
+                old_data={key: form.initial.get(key) for key in form.fields},
+                new_data={key: form.cleaned_data.get(key) for key in form.fields},
+            )
         return super().form_valid(form)
 
     @context

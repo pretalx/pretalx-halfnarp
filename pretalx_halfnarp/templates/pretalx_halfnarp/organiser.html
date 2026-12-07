@@ -32,11 +32,13 @@
                 <div class="card-body">
                     <div class="card-title headline">
                         <h2 class="title">{{ info.submission.title }}</h2>
-                        <span class="counter">Votes: {{ info.count }}/{{ num_preferences }}</span>
+                        <span class="counter">{% translate "Votes:" %} {{ info.count }}/{{ num_preferences }}</span>
                     </div>
                     <p class="speakers">{{ info.submission.display_speaker_names }}</p>
                     <div class="footer">
-                        <div class="track">Track: <span class="track">{{ info.submission.track }}</span></div>
+                        <div class="track">
+                            {% translate "Track:" %} <span class="track">{{ info.submission.track }}</span>
+                        </div>
                         <a href="{{ info.submission.orga_urls.base }}" target="_blank">{% translate "More info" %}</a>
                     </div>
                 </div>
