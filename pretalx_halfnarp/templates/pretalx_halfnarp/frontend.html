@@ -17,6 +17,19 @@
             Thank you for helping us plan a better program for the upcoming event.
         {% endblocktranslate %}
     </p>
+    {% if request.event.settings.halfnarp_hub_import_url %}
+        <div
+            class="hub-transfer"
+            data-import-url="{{ request.event.settings.halfnarp_hub_import_url }}"
+            data-conference="{{ request.event.settings.halfnarp_hub_conference_slug|default:request.event.slug }}"
+        >
+            <a class="hub-transfer-link" hidden>{% translate "Transfer to Hub" %}</a>
+            <span class="hub-transfer-empty">{% translate "No presentations selected for transfer." %}</span>
+            <p>
+                {% translate "The Hub will show your selection for confirmation. Your choices are saved automatically." %}
+            </p>
+        </div>
+    {% endif %}
     {% if voting_is_enabled %}
         <p>
             {% blocktranslate trimmed %}
@@ -32,6 +45,10 @@
                     class="submission{% if submission.id in preferred_submissions %} preferred{% endif %}"
                     {% if submission.track %}style="--track-color: {{ submission.track.color }}"{% endif %}
                     data-id="{{ submission.id }}"
+                    data-code="{{ submission.code }}"
+                    role="button"
+                    tabindex="0"
+                    aria-pressed="{% if submission.id in preferred_submissions %}true{% else %}false{% endif %}"
                 >
                     <div class="headline">
                         <h2 class="title">{{ submission.title }}</h2>
@@ -66,6 +83,13 @@
             {% endfor %}
         </div>
     {% else %}
+        {% if request.event.settings.halfnarp_hub_import_url %}
+            {% for submission in submissions %}
+                {% if submission.id in preferred_submissions %}
+                    <span class="saved-preference" data-code="{{ submission.code }}" hidden></span>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
         <p>
             {% blocktranslate trimmed %}
                 The voting period has ended.

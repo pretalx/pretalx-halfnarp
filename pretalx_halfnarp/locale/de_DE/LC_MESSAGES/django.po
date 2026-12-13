@@ -127,6 +127,34 @@ msgstr "Bisher wurden keine Stimmen abgegeben."
 msgid "Halfnarp Settings"
 msgstr "Einstellungen"
 
+#: forms.py
+msgid "Hub import URL"
+msgstr "Hub-Import-URL"
+
+#: forms.py
+msgid "Optional. The Hub favorites import URL for this schedule, including the schedule slug. Leave empty to disable transfer to the Hub."
+msgstr "Optional. Die URL für den Favoritenimport im Hub für diesen Fahrplan, einschließlich des Fahrplan-Slugs. Leer lassen, um die Übertragung zum Hub zu deaktivieren."
+
+#: forms.py
+msgid "Hub conference slug"
+msgstr "Hub-Konferenz-Slug"
+
+#: forms.py
+msgid "Only needed if the Hub conference slug differs from this event's slug."
+msgstr "Nur nötig, wenn sich der Konferenz-Slug im Hub vom Slug dieser Veranstaltung unterscheidet."
+
+#: templates/pretalx_halfnarp/frontend.html
+msgid "Transfer to Hub"
+msgstr "Zum Hub übertragen"
+
+#: templates/pretalx_halfnarp/frontend.html
+msgid "No presentations selected for transfer."
+msgstr "Keine Vorträge zur Übertragung ausgewählt."
+
+#: templates/pretalx_halfnarp/frontend.html
+msgid "The Hub will show your selection for confirmation. Your choices are saved automatically."
+msgstr "Der Hub zeigt dir deine Auswahl zur Bestätigung an. Deine Auswahl wird automatisch gespeichert."
+
 #~ msgid "Events"
 #~ msgstr "Einreichungen"
 

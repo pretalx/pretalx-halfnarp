@@ -5,7 +5,24 @@ document.addEventListener('DOMContentLoaded', function () {
     const csrfToken = csrfInput ? csrfInput.value : '';
 
     const saveHandler = deduplicate(savePreferredTalks);
+    const transfer = document.querySelector('.hub-transfer');
 
+    function updateTransfer() {
+        if (!transfer) return;
+        const codes = Array.from(document.querySelectorAll('.submissions .submission.preferred, .saved-preference'))
+            .map(el => el.dataset.code);
+        const link = transfer.querySelector('.hub-transfer-link');
+        const url = new URL(transfer.dataset.importUrl);
+        url.username = '';
+        url.password = '';
+        url.search = '';
+        url.hash = new URLSearchParams({halfnarp: 'v1', c: transfer.dataset.conference, ids: codes.join(',')}).toString();
+        link.href = url.toString();
+        link.hidden = !codes.length;
+        transfer.querySelector('.hub-transfer-empty').hidden = !!codes.length;
+    }
+
+    updateTransfer();
     submissionsContainers.forEach(container => {
         container.addEventListener('click', function (e) {
             // Ensure we don't trigger the favourite state if someone just
@@ -18,7 +35,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
             if (submissionEl && container.contains(submissionEl)) {
                 submissionEl.classList.toggle('preferred');
+                submissionEl.setAttribute('aria-pressed', submissionEl.classList.contains('preferred'));
+                updateTransfer();
                 saveHandler();
+            }
+        });
+        container.addEventListener('keydown', function (e) {
+            if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.submission')) {
+                e.preventDefault();
+                e.target.click();
             }
         });
     });

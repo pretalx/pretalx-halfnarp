@@ -1,4 +1,16 @@
 
+.hub-transfer {
+  margin: 1rem 0;
+}
+
+.hub-transfer-link:not([hidden]) {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
 .submissions .submission {
   --transition-speed: 0.5s;
   display: block;

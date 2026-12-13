@@ -38,6 +38,32 @@ def test_frontend_reuses_existing_cookie(client, event, submission, preference):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize("closed", (False, True))
+def test_hub_transfer_respects_settings_and_saved_choices(
+    client, event, submission, preference, closed
+):
+    url = reverse("plugins:pretalx_halfnarp:frontend", kwargs={"event": event.slug})
+    client.cookies[HASH_COOKIE] = preference.hash
+    assert 'class="hub-transfer"' not in client.get(url).content.decode()
+
+    event.settings.set(
+        "halfnarp_hub_import_url",
+        "https://hub.example.org/en/favorites/import/fahrplan/",
+    )
+    if closed:
+        event.settings.set("halfnarp_allow_voting_until", "2000-01-01")
+    content = client.get(url).content.decode()
+    assert 'data-conference="test"' in content
+    assert f'data-code="{submission.code}"' in content
+    assert (
+        f'class="saved-preference" data-code="{submission.code}"' in content
+    ) == closed
+
+    event.settings.set("halfnarp_hub_conference_slug", "hub-slug")
+    assert 'data-conference="hub-slug"' in client.get(url).content.decode()
+
+
+@pytest.mark.django_db
 def test_frontend_no_submissions(client, event):
     response = client.get(
         reverse("plugins:pretalx_halfnarp:frontend", kwargs={"event": event.slug})
@@ -294,11 +320,17 @@ def test_settings_view_get(orga_client, event):
 def test_settings_view_post(orga_client, event):
     response = orga_client.post(
         reverse("plugins:pretalx_halfnarp:settings", kwargs={"event": event.slug}),
-        {"halfnarp_allow_voting_until": "2099-12-31"},
+        {
+            "halfnarp_allow_voting_until": "2099-12-31",
+            "halfnarp_hub_import_url": "https://hub.example.org/en/favorites/import/fahrplan/",
+            "halfnarp_hub_conference_slug": "hub-slug",
+        },
         follow=True,
     )
     assert response.status_code == 200
     assert event.settings.halfnarp_allow_voting_until == dt.date(2099, 12, 31)
+    assert event.settings.halfnarp_hub_import_url.endswith("/import/fahrplan/")
+    assert event.settings.halfnarp_hub_conference_slug == "hub-slug"
 
 
 @pytest.mark.django_db

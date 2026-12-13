@@ -33,6 +33,16 @@ administrator documentation).
 
 You can then enable the plugin under "Settings → Plugins" in your event settings.
 
+Transfer to a Hub
+-----------------
+
+Organisers can optionally set the Hub favorites import URL in the Halfnarp settings.
+Use the full import URL for the desired schedule, for example
+``https://hub.example.org/en/favorites/import/fahrplan/``. Set the Hub conference
+slug as well if it differs from the pretalx event slug. The transfer link opens a
+confirmation page and includes only the selected submission codes in its URL
+fragment. It is also available for saved selections after voting closes.
+
 Development setup
 -----------------
 
