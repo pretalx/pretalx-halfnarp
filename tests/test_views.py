@@ -3,6 +3,7 @@ import json
 import types
 
 import pytest
+from bs4 import BeautifulSoup
 from django.test import RequestFactory
 from django.urls import reverse
 from django_scopes import scopes_disabled
@@ -34,7 +35,11 @@ def test_frontend_reuses_existing_cookie(client, event, submission, preference):
     )
     assert response.status_code == 200
     assert response.cookies[HASH_COOKIE].value == preference.hash
-    assert submission.title in response.content.decode()
+    page = BeautifulSoup(response.content, "html.parser")
+    card = page.select_one(f'.submission[data-id="{submission.id}"]')
+    toggle = card.select_one('button[aria-pressed="true"]')
+    assert toggle.get_text(strip=True) == submission.title
+    assert card.select_one("a[href]").find_parent("button") is None
 
 
 @pytest.mark.django_db

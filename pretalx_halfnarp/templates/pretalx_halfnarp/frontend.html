@@ -20,10 +20,11 @@
     {% if request.event.settings.halfnarp_hub_import_url %}
         <div
             class="hub-transfer"
+            hidden
             data-import-url="{{ request.event.settings.halfnarp_hub_import_url }}"
             data-conference="{{ request.event.settings.halfnarp_hub_conference_slug|default:request.event.slug }}"
         >
-            <a class="hub-transfer-link" hidden>{% translate "Transfer to Hub" %}</a>
+            <a class="hub-transfer-link" rel="noreferrer" hidden>{% translate "Transfer to Hub" %}</a>
             <span class="hub-transfer-empty">{% translate "No presentations selected for transfer." %}</span>
             <p>
                 {% translate "The Hub will show your selection for confirmation. Your choices are saved automatically." %}
@@ -46,12 +47,17 @@
                     {% if submission.track %}style="--track-color: {{ submission.track.color }}"{% endif %}
                     data-id="{{ submission.id }}"
                     data-code="{{ submission.code }}"
-                    role="button"
-                    tabindex="0"
-                    aria-pressed="{% if submission.id in preferred_submissions %}true{% else %}false{% endif %}"
                 >
                     <div class="headline">
-                        <h2 class="title">{{ submission.title }}</h2>
+                        <h2 class="title">
+                            <button
+                                type="button"
+                                class="btn-plain"
+                                aria-pressed="{% if submission.id in preferred_submissions %}true{% else %}false{% endif %}"
+                            >
+                                {{ submission.title }}
+                            </button>
+                        </h2>
                         <div class="preferred-icon" title="{% translate 'Preferred' %}">
                             <i class="fa fa-star" aria-hidden="true"></i>
                         </div>

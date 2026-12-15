@@ -6,23 +6,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const saveHandler = deduplicate(savePreferredTalks);
     const transfer = document.querySelector('.hub-transfer');
+    const importUrl = transfer && getImportUrl(transfer.dataset.importUrl);
 
-    function updateTransfer() {
-        if (!transfer) return;
-        const codes = Array.from(document.querySelectorAll('.submissions .submission.preferred, .saved-preference'))
-            .map(el => el.dataset.code);
-        const link = transfer.querySelector('.hub-transfer-link');
-        const url = new URL(transfer.dataset.importUrl);
+    function getImportUrl(value) {
+        let url;
+        try {
+            url = new URL(value);
+        } catch {
+            return null;
+        }
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
         url.username = '';
         url.password = '';
         url.search = '';
-        url.hash = new URLSearchParams({halfnarp: 'v1', c: transfer.dataset.conference, ids: codes.join(',')}).toString();
-        link.href = url.toString();
+        return url;
+    }
+
+    function updateTransfer() {
+        if (!importUrl) return;
+        const codes = Array.from(document.querySelectorAll('.submissions .submission.preferred, .saved-preference'))
+            .map(el => el.dataset.code);
+        const link = transfer.querySelector('.hub-transfer-link');
+        importUrl.hash = new URLSearchParams({halfnarp: 'v1', c: transfer.dataset.conference, ids: codes.join(',')});
+        link.href = importUrl.href;
+        transfer.hidden = false;
         link.hidden = !codes.length;
         transfer.querySelector('.hub-transfer-empty').hidden = !!codes.length;
     }
 
-    updateTransfer();
     submissionsContainers.forEach(container => {
         container.addEventListener('click', function (e) {
             // Ensure we don't trigger the favourite state if someone just
@@ -34,19 +45,15 @@ document.addEventListener('DOMContentLoaded', function () {
             const submissionEl = e.target.closest('.submission');
 
             if (submissionEl && container.contains(submissionEl)) {
-                submissionEl.classList.toggle('preferred');
-                submissionEl.setAttribute('aria-pressed', submissionEl.classList.contains('preferred'));
-                updateTransfer();
+                const preferred = submissionEl.classList.toggle('preferred');
                 saveHandler();
-            }
-        });
-        container.addEventListener('keydown', function (e) {
-            if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.submission')) {
-                e.preventDefault();
-                e.target.click();
+                submissionEl.querySelector('.title button').setAttribute('aria-pressed', preferred);
+                updateTransfer();
             }
         });
     });
+
+    updateTransfer();
 
     function savePreferredTalks() {
         const allSubmissions = document.querySelectorAll('.submissions .submission.preferred');

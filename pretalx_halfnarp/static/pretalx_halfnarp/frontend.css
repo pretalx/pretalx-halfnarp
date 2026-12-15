@@ -45,7 +45,7 @@
 
     transition: opacity var(--transition-speed);
     opacity: 0;
-    color: #e0c840;
+    color: var(--color-warning-text);
   }
 
   > :last-child {
@@ -54,6 +54,10 @@
 
   > :first-child {
     margin-top: 0;
+  }
+
+  .headline {
+    gap: 0.5rem;
   }
 
   .headline,
