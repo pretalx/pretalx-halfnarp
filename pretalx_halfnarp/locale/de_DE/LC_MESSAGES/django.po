@@ -41,7 +41,7 @@ msgstr "Einstellungen"
 
 #: pretalx_halfnarp/apps.py
 msgid "Dashboard"
-msgstr ""
+msgstr "Dashboard"
 
 #: pretalx_halfnarp/forms.py
 msgid ""
@@ -59,11 +59,11 @@ msgstr "Erlaube Abstimmungen bis"
 #: pretalx_halfnarp/signals.py
 #: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "Halfnarp"
-msgstr ""
+msgstr "Halfnarp"
 
 #: pretalx_halfnarp/signals.py
 msgid "The Halfnarp settings have been modified."
-msgstr ""
+msgstr "Die Halfnarp-Einstellungen wurden geändert."
 
 #: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "Presentation Preference"
@@ -94,7 +94,7 @@ msgstr "Ausgewählt"
 #: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 #: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "Track:"
-msgstr ""
+msgstr "Track:"
 
 #: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 #: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
@@ -126,7 +126,7 @@ msgstr ""
 
 #: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "Votes:"
-msgstr ""
+msgstr "Votes:"
 
 #: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "There have been no votes yet."
@@ -143,6 +143,10 @@ msgid ""
 "your <a href=\"%(url)s\">CfP settings</a>. Otherwise, the “More info” links "
 "on the public voting page will not work."
 msgstr ""
+"Aktiviere die Option „Einreichende können ihre Einreichung öffentlich "
+"teilen“ in deinen <a href=\"%(url)s\">CfP-Einstellungen</a>. Sonst "
+"funktionieren die „Mehr Informationen“-Links auf der öffentlichen "
+"Abstimmungs-Seite nicht."
 
 #~ msgid "Events"
 #~ msgstr "Einreichungen"
