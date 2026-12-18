@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-26 13:53+0200\n"
+"POT-Creation-Date: 2026-12-18 23:15+0100\n"
 "PO-Revision-Date: 2023-05-23 12:00+0200\n"
 "Last-Translator: Franziska Kunsmann <fkunsmann@seibert-media.net>\n"
 "Language-Team: Videotechnik <videotechnik@seibert-media.net>\n"
@@ -16,19 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: apps.py:12
+#: pretalx_halfnarp/apps.py
 msgid "Pretalx Halfnarp"
 msgstr "Pretalx-Halfnarp"
 
-#: apps.py:15
-#, fuzzy
-#| msgid ""
-#| "Pretalx-Halfnarp is a Plugin that helps you to estimate the interest in "
-#| "your submissions and plan room-sizes accordingly by scheduling the most "
-#| "requested submissions into the larger rooms. It can also help you avoid "
-#| "overlaps by correlating submissions that are preferred by the same people "
-#| "so that you can plan them at different times. Halfnarp is an anagram of "
-#| "Fahrplan, a not-yet sorted Fahrplan"
+#: pretalx_halfnarp/apps.py
 msgid ""
 "Pretalx-Halfnarp is a Plugin that helps you to estimate the interest in your "
 "submissions and plan room-sizes accordingly by scheduling the most requested "
@@ -43,7 +35,15 @@ msgstr ""
 "Talks nicht zur gleichen Zeit stattfinden. Halfnarp ist ein Anagramm von "
 "Fahrplan, also ein noch nicht sortierter Fahrplan."
 
-#: forms.py:11
+#: pretalx_halfnarp/apps.py
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: pretalx_halfnarp/apps.py
+msgid "Dashboard"
+msgstr ""
+
+#: pretalx_halfnarp/forms.py
 msgid ""
 "Voting closes at midnight at the selected day. If unset, voting is allowed "
 "until a schedule is released."
@@ -52,25 +52,30 @@ msgstr ""
 "angegeben ist, ist die Abstimmung möglich, bis ein Programm veröffentlicht "
 "wurde."
 
-#: forms.py:14
+#: pretalx_halfnarp/forms.py
 msgid "Allow votes until"
 msgstr "Erlaube Abstimmungen bis"
 
-#: signals.py:15 signals.py:38 templates/pretalx_halfnarp/frontend.html:6
+#: pretalx_halfnarp/signals.py
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "Halfnarp"
 msgstr ""
 
-#: templates/pretalx_halfnarp/frontend.html:20
+#: pretalx_halfnarp/signals.py
+msgid "The Halfnarp settings have been modified."
+msgstr ""
+
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "Presentation Preference"
 msgstr "Einreichungs-Präferenzen"
 
-#: templates/pretalx_halfnarp/frontend.html:22
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "Thank you for helping us plan a better program for the upcoming event."
 msgstr ""
 "Danke, dass du uns hilfst, ein besseres Programm für die kommende "
 "Veranstaltung zu erstellen."
 
-#: templates/pretalx_halfnarp/frontend.html:28
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid ""
 "In the list below you will find all the submissions we have accepted for the "
 "event. By marking the submissions that seem to be the most interesting for "
@@ -82,50 +87,62 @@ msgstr ""
 "die für dich am interessantesten sind, hilfst du uns, die Räume für die "
 "Einreichungen entsprechend des Interesse zu planen."
 
-#: templates/pretalx_halfnarp/frontend.html:41
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "Preferred"
 msgstr "Ausgewählt"
 
-#: templates/pretalx_halfnarp/frontend.html:60
-#: templates/pretalx_halfnarp/organiser.html:44
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
+msgid "Track:"
+msgstr ""
+
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "More info"
 msgstr "Mehr Informationen"
 
-#: templates/pretalx_halfnarp/frontend.html:67
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "This event does not have any submissions yet."
 msgstr "Diese Veranstaltung hat bisher keine Einreichungen."
 
-#: templates/pretalx_halfnarp/frontend.html:76
+#: pretalx_halfnarp/templates/pretalx_halfnarp/frontend.html
 msgid "The voting period has ended."
 msgstr "Die Abstimmung ist bereits geschlossen."
 
-#: templates/pretalx_halfnarp/organiser.html:22
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "Most Preferred Submissions"
 msgstr "Einreichungen mit den meisten Votes"
 
-#: templates/pretalx_halfnarp/organiser.html:25
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "Link to Vote-Page"
 msgstr "Link zur Abstimmungs-Seite"
 
-#: templates/pretalx_halfnarp/organiser.html:29
-#, fuzzy
-#| msgid ""
-#| "The following Submissions have been voted the most (in descending order)."
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid ""
 "The following Submissions have been voted the most (in descending order):"
 msgstr ""
-"Die folgenden Einreichungen wurden am besten bewertet. Die Liste ist "
-"absteigend sortiert."
+"Die folgenden Einreichungen wurden am besten bewertet (in absteigender "
+"Reihenfolge):"
 
-#: templates/pretalx_halfnarp/organiser.html:49
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
+msgid "Votes:"
+msgstr ""
+
+#: pretalx_halfnarp/templates/pretalx_halfnarp/organiser.html
 msgid "There have been no votes yet."
 msgstr "Bisher wurden keine Stimmen abgegeben."
 
-#: templates/pretalx_halfnarp/settings.html:9
-#, fuzzy
-#| msgid "Settings"
+#: pretalx_halfnarp/templates/pretalx_halfnarp/settings.html
 msgid "Halfnarp Settings"
-msgstr "Einstellungen"
+msgstr "Halfnarp-Einstellungen"
+
+#: pretalx_halfnarp/templates/pretalx_halfnarp/settings.html
+#, python-format
+msgid ""
+"Turn on the “Allow submitters to share their proposal publicly” option in "
+"your <a href=\"%(url)s\">CfP settings</a>. Otherwise, the “More info” links "
+"on the public voting page will not work."
+msgstr ""
 
 #~ msgid "Events"
 #~ msgstr "Einreichungen"
